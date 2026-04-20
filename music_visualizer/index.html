@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Pulse — Futuristic Music Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <h1>Neon Pulse Visualizer</h1>
+      <p>Upload music, animate futuristic effects, and sync subtitles with timestamps.</p>
+    </header>
+
+    <section class="controls" aria-label="Visualizer controls">
+      <label class="control-group">
+        <span>Audio File</span>
+        <input id="audioFile" type="file" accept="audio/*" />
+      </label>
+
+      <label class="control-group">
+        <span>Subtitle File (.lrc)</span>
+        <input id="lrcFile" type="file" accept=".lrc,text/plain" />
+      </label>
+
+      <div class="buttons">
+        <button id="togglePlay" disabled>Play</button>
+        <button id="toggleMicTranscribe">Auto Transcribe (Mic)</button>
+      </div>
+
+      <p class="hint">
+        Tip: If you already have timestamped lyrics, load an <code>.lrc</code> file.
+        Auto-transcribe uses browser speech recognition and is experimental.
+      </p>
+    </section>
+
+    <section class="visualizer-shell">
+      <canvas id="viz" width="1280" height="720" aria-label="Audio visualizer canvas"></canvas>
+      <div class="scanline" aria-hidden="true"></div>
+      <div id="subtitlePanel" class="subtitle-panel">
+        <span id="subtitleLine">Load audio to begin.</span>
+      </div>
+    </section>
+  </main>
+
+  <audio id="player" controls preload="metadata"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
